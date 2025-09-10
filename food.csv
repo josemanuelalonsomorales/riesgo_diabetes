@@ -1,0 +1,87 @@
+alimento,clase,cantidad,unidad,carbohidratos
+apio,verduras,1.5,tazas,4
+betabel crudo,verduras,1.0,tazas,4
+brócoli cocido,verduras,1.0,tazas,4
+calabacita,verduras,1.0,piezas,4
+champiñones cocidos,verduras,0.5,tazas,4
+chayote cocido,verduras,1.0,tazas,4
+chile poblano,verduras,0.67,piezas,4
+col cocida,verduras,1.0,tazas,4
+coliflor cocida,verduras,0.75,tazas,4
+ejotes picados,verduras,0.5,tazas,4
+espinacas crudas,verduras,2.0,tazas,4
+espárragos,verduras,6.0,piezas,4
+flor de calabaza,verduras,1.0,tazas,4
+germen de alfalfa,verduras,3.0,tazas,4
+jícama picada,verduras,0.5,tazas,4
+jitomate bola,verduras,1.0,piezas,4
+jitomate saladet,verduras,2.0,piezas,4
+lechuga,verduras,3.0,tazas,4
+nopal,verduras,1.0,tazas,4
+pepino,verduras,1.0,piezas,4
+pimiento crudo,verduras,1.0,piezas,4
+zanahoria picada,verduras,0.5,tazas,4
+arándano seco,frutas,0.5,tazas,15
+cereza,frutas,20.0,piezas,15
+chabacano,frutas,4.0,piezas,15
+ciruela pasa,frutas,7.0,piezas,15
+durazno,frutas,2.0,piezas,15
+frambuesa,frutas,1.0,tazas,15
+fresa,frutas,17.0,piezas,15
+fruta picada,frutas,1.0,tazas,15
+guayaba,frutas,3.0,piezas,15
+kiwi,frutas,1.5,piezas,15
+mandarina,frutas,2.0,piezas,15
+mango manila,frutas,1.0,piezas,15
+mango petacón,frutas,0.5,piezas,15
+manzana,frutas,1.0,piezas,15
+melón picado,frutas,1.0,tazas,15
+mora azul,frutas,0.75,tazas,15
+naranja,frutas,2.0,piezas,15
+papaya,frutas,1.0,tazas,15
+pera,frutas,0.5,piezas,15
+piña,frutas,0.75,tazas,15
+plátano,frutas,0.5,piezas,15
+sandía,frutas,1.0,tazas,15
+toronja,frutas,1.0,piezas,15
+uva,frutas,18.0,piezas,15
+zarzamora,frutas,0.75,tazas,15
+frijol cocido,leguminosas,0.5,tazas,20
+lenteja cocida,leguminosas,0.5,tazas,20
+alubias cocidas,leguminosas,0.5,tazas,20
+habas cocidas,leguminosas,0.5,tazas,20
+hummus,leguminosas,5.0,cucharadas,20
+soya cocida,leguminosas,0.33,tazas,20
+leche descremada,leches,1.0,tazas,12
+leche de soya,leches,1.0,tazas,12
+yogurth light,leches,0.67,tazas,12
+leche descremada en polvo,leches,3.0,cucharadas,12
+amaranto tostado,cereales,0.25,tazas,15
+arroz cocido,cereales,0.25,tazas,15
+arroz integral cocido,cereales,0.33,tazas,15
+avena cocida,cereales,0.75,tazas,15
+avena cruda,cereales,0.5,tazas,15
+bagel,cereales,0.33,tazas,15
+barrita de avena,cereales,1.0,piezas,15
+bolillo,cereales,0.33,piezas,15
+bollo de hamburguesa,cereales,0.33,piezas,15
+cereal sin azúcar,cereales,0.5,tazas,15
+elote desgranado,cereales,0.5,tazas,15
+espagueti cocido,cereales,0.33,tazas,15
+fideo cocido,cereales,0.5,tazas,15
+galletas de animalitos,cereales,6.0,piezas,15
+galletas marías,cereales,5.0,piezas,15
+galletas salmas,cereales,1.0,paquete,15
+galletas saladas,cereales,4.0,piezas,15
+galletas habaneras,cereales,4.0,piezas,15
+pan de hot dog,cereales,0.5,piezas,15
+palillos de pan,cereales,3.0,piezas,15
+palomitas naturales,cereales,0.67,tazas,15
+pan árabe,cereales,0.33,piezas,15
+pan de caja integral,cereales,1.0,piezas,15
+papa cocida,cereales,0.5,piezas,15
+pretzels,cereales,6.0,piezas,15
+puré de papa en hojuelas,cereales,0.5,tazas,15
+quinoa,cereales,20.0,gramos,15
+tortilla de maíz,cereales,1.0,piezas,15
+tortilla de nopal,cereales,2.0,piezas,15
