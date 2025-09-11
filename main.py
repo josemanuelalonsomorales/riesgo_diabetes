@@ -197,6 +197,8 @@ elif st.session_state.page == 'ninos':
                          - Medir cetonas en orina
                          Si no corrige, acudir al médico.
                          """)
+            
+            st.session_state.preguntar_alimentacion = True
 
     # Botón para volver
     if st.button("← Volver al menú"):
@@ -325,8 +327,8 @@ elif st.session_state.page == 'adultos':
                          - Medir cetonas en orina
                          Si no corrige, acudir al médico.
                          """)
-
-
+        
+        st.session_state.preguntar_alimentacion = True
 
     # Botón para volver
     if st.button("← Volver al menú"):
@@ -338,4 +340,3 @@ elif st.session_state.page == 'adultos':
         st.session_state.suma_carbohidratos = 0
         st.session_state.preguntar_alimentacion = False
         st.rerun()
-
