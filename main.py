@@ -168,7 +168,8 @@ elif st.session_state.page == 'ninos':
 
                 st.session_state.alimentos = []
                 st.session_state.suma_carbohidratos = 0
-                st.session_state.limpiar = True
+                st.session_state.mostrar_preguntas = False
+                st.session_state.preguntar_alimentacion = True
 
         imprimir_alimentos(st.session_state.alimentos)
 
@@ -192,7 +193,9 @@ elif st.session_state.page == 'ninos':
 
             if st.session_state.hiperglucemia:
                 st.error("""
-                         El paciente está en riesgo de hiperglucemia. Se recomienda tomar muchos líquidos sin azúcar.
+                         El paciente está en riesgo de hiperglucemia. Se recomienda:
+                         - Tomar muchos líquidos sin azúcar
+                         - Medir cetonas en orina
                          Si no corrige, acudir al médico.
                          """)
 
@@ -200,8 +203,13 @@ elif st.session_state.page == 'ninos':
     if st.button("← Volver al menú"):
         st.session_state.page = 'home'
         st.session_state.mostrar_preguntas = False
+        st.session_state.hipoglucemia = False
+        st.session_state.hiperglucemia = False
+        st.session_state.alimentos = []
+        st.session_state.suma_carbohidratos = 0
+        st.session_state.mostrar_preguntas = False
+        st.session_state.preguntar_alimentacion = False
         st.rerun()
-
 
 # Página para adultos
 elif st.session_state.page == 'adultos':
@@ -228,20 +236,20 @@ elif st.session_state.page == 'adultos':
         st.session_state.glucosa_antes_de_comer = glucosa_antes_de_comer
         st.session_state.glucosa_despues_de_comer = glucosa_despues_de_comer
 
-        if 80 <= glucosa_antes_de_comer <= 130 and 150 <= glucosa_despues_de_comer <= 180:
+        if 100 <= glucosa_antes_de_comer <= 140 and 140 <= glucosa_despues_de_comer <= 180:
             st.success("El paciente está en un rango saludable de glucosa.")
             st.session_state.preguntar_alimentacion = False
             st.session_state.alimentos = []
             st.session_state.suma_carbohidratos = 0
 
-        if glucosa_antes_de_comer < 80 or glucosa_despues_de_comer < 150:
+        if glucosa_antes_de_comer < 100 or glucosa_despues_de_comer < 140:
             st.session_state.preguntar_alimentacion = True
             st.session_state.hipoglucemia = True
             st.session_state.hiperglucemia = False
             st.session_state.alimentos = []
             st.session_state.suma_carbohidratos = 0
 
-        if glucosa_antes_de_comer > 130 or glucosa_despues_de_comer > 180:
+        if glucosa_antes_de_comer > 140 or glucosa_despues_de_comer > 180:
             st.warning("El paciente podría estar en riesgo de hiperglucemia. Por favor, ingresa los alimentos consumidos.")
             st.session_state.preguntar_alimentacion = True
             st.session_state.hipoglucemia = False
@@ -278,8 +286,7 @@ elif st.session_state.page == 'adultos':
                 if st.session_state.alimentos:
                     st.session_state.suma_carbohidratos = sum(df[df['alimento'] == alimento]['carbohidratos'].values[0] * (cantidad / df[df['alimento'] == alimento]['cantidad'].values[0]) for alimento, cantidad in st.session_state.alimentos)
 
-                    st.session_state.preguntar_alimentacion = False
-                    st.session_state.mostrar_preguntas = False
+                    st.session_state.preguntar_alimentacion = True
 
                 else:
                     st.error("Por favor, agrega al menos un alimento.")
@@ -290,7 +297,7 @@ elif st.session_state.page == 'adultos':
 
                 st.session_state.alimentos = []
                 st.session_state.suma_carbohidratos = 0
-                st.session_state.limpiar = True
+                st.session_state.preguntar_alimentacion = True
 
         imprimir_alimentos(st.session_state.alimentos)
 
@@ -314,7 +321,9 @@ elif st.session_state.page == 'adultos':
 
             if st.session_state.hiperglucemia:
                 st.error("""
-                         El paciente está en riesgo de hiperglucemia. Se recomienda tomar muchos líquidos sin azúcar.
+                         El paciente está en riesgo de hiperglucemia. Se recomienda:
+                         - Tomar muchos líquidos sin azúcar
+                         - Medir cetonas en orina
                          Si no corrige, acudir al médico.
                          """)
 
@@ -324,5 +333,9 @@ elif st.session_state.page == 'adultos':
     if st.button("← Volver al menú"):
         st.session_state.page = 'home'
         st.session_state.mostrar_preguntas = False
+        st.session_state.hipoglucemia = False
+        st.session_state.hiperglucemia = False
+        st.session_state.alimentos = []
+        st.session_state.suma_carbohidratos = 0
+        st.session_state.preguntar_alimentacion = False
         st.rerun()
-
