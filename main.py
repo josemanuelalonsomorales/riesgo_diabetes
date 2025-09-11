@@ -184,11 +184,17 @@ elif st.session_state.page == 'ninos':
                          - 6 galletas maría
                          - 7 winis
                          """)
+                
+                st.session_state.mostrar_preguntas = True
+                st.session_state.preguntar_alimentacion = True
             
             if st.session_state.hipoglucemia and st.session_state.suma_carbohidratos >= 15:
                 st.error("""
                          El paciente está en riesgo de hipoglucemia. Se recomienda acudir al médico.
                          """)
+                
+                st.session_state.mostrar_preguntas = True
+                st.session_state.preguntar_alimentacion = True
 
             if st.session_state.hiperglucemia:
                 st.error("""
@@ -197,8 +203,8 @@ elif st.session_state.page == 'ninos':
                          - Medir cetonas en orina
                          Si no corrige, acudir al médico.
                          """)
-            
-            st.session_state.preguntar_alimentacion = True
+                
+                st.session_state.preguntar_alimentacion = True
 
     # Botón para volver
     if st.button("← Volver al menú"):
@@ -314,11 +320,15 @@ elif st.session_state.page == 'adultos':
                          - 6 galletas maría
                          - 7 winis
                          """)
+                
+                st.session_state.preguntar_alimentacion = True
             
             if st.session_state.hipoglucemia and st.session_state.suma_carbohidratos >= 15:
                 st.error("""
                          El paciente está en riesgo de hipoglucemia. Se recomienda acudir al médico.
                          """)
+                
+                st.session_state.preguntar_alimentacion = True
 
             if st.session_state.hiperglucemia:
                 st.error("""
@@ -327,8 +337,8 @@ elif st.session_state.page == 'adultos':
                          - Medir cetonas en orina
                          Si no corrige, acudir al médico.
                          """)
-        
-        st.session_state.preguntar_alimentacion = True
+                
+                st.session_state.preguntar_alimentacion = True
 
     # Botón para volver
     if st.button("← Volver al menú"):
