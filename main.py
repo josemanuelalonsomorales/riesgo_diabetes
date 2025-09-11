@@ -150,13 +150,26 @@ elif st.session_state.page == 'ninos':
                 if not encontrado:
                     st.session_state.alimentos.append((alimento, cantidad))
 
+                if st.session_state.hipoglucemia:
+                    st.session_state.mostrar_preguntas = True
+                    st.session_state.preguntar_alimentacion = True
+                
+                if st.session_state.hiperglucemia:
+                    st.session_state.mostrar_preguntas = False
+                    st.session_state.preguntar_alimentacion = True
+
         with col2:
             if st.button("Enviar alimentos"):
                 if st.session_state.alimentos:
                     st.session_state.suma_carbohidratos = sum(df[df['alimento'] == alimento]['carbohidratos'].values[0] * (cantidad / df[df['alimento'] == alimento]['cantidad'].values[0]) for alimento, cantidad in st.session_state.alimentos)
 
-                    st.session_state.preguntar_alimentacion = False
-                    st.session_state.mostrar_preguntas = False
+                    if st.session_state.hipoglucemia:
+                        st.session_state.mostrar_preguntas = True
+                        st.session_state.preguntar_alimentacion = True
+                    
+                    if st.session_state.hiperglucemia:
+                        st.session_state.mostrar_preguntas = False
+                        st.session_state.preguntar_alimentacion = True
 
                 else:
                     st.error("Por favor, agrega al menos un alimento.")
@@ -167,8 +180,14 @@ elif st.session_state.page == 'ninos':
 
                 st.session_state.alimentos = []
                 st.session_state.suma_carbohidratos = 0
-                st.session_state.mostrar_preguntas = False
-                st.session_state.preguntar_alimentacion = True
+
+                if st.session_state.hipoglucemia:
+                    st.session_state.mostrar_preguntas = True
+                    st.session_state.preguntar_alimentacion = True
+                
+                if st.session_state.hiperglucemia:
+                    st.session_state.mostrar_preguntas = False
+                    st.session_state.preguntar_alimentacion = True
 
         imprimir_alimentos(st.session_state.alimentos)
 
@@ -184,17 +203,11 @@ elif st.session_state.page == 'ninos':
                          - 6 galletas maría
                          - 7 winis
                          """)
-                
-                st.session_state.mostrar_preguntas = True
-                st.session_state.preguntar_alimentacion = True
             
             if st.session_state.hipoglucemia and st.session_state.suma_carbohidratos >= 15:
                 st.error("""
                          El paciente está en riesgo de hipoglucemia. Se recomienda acudir al médico.
                          """)
-                
-                st.session_state.mostrar_preguntas = True
-                st.session_state.preguntar_alimentacion = True
 
             if st.session_state.hiperglucemia:
                 st.error("""
@@ -204,6 +217,12 @@ elif st.session_state.page == 'ninos':
                          Si no corrige, acudir al médico.
                          """)
                 
+            if st.session_state.hipoglucemia:
+                st.session_state.mostrar_preguntas = True
+                st.session_state.preguntar_alimentacion = True
+                    
+            if st.session_state.hiperglucemia:
+                st.session_state.mostrar_preguntas = False
                 st.session_state.preguntar_alimentacion = True
 
     # Botón para volver
