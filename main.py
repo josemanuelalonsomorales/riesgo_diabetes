@@ -1,6 +1,5 @@
-import streamlit as st
-import matplotlib.pyplot as plt
 import pandas as pd
+import streamlit as st
 
 # Configuración de la página
 st.set_page_config(
@@ -339,3 +338,4 @@ elif st.session_state.page == 'adultos':
         st.session_state.suma_carbohidratos = 0
         st.session_state.preguntar_alimentacion = False
         st.rerun()
+
