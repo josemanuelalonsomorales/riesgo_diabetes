@@ -1,0 +1,5 @@
+[theme]
+primaryColor = "#2E86AB"            # Azul medio para botones y acentos
+backgroundColor = "#F8FAFB"         # Gris muy claro (casi blanco)
+secondaryBackgroundColor = "#E9F2F5" # Azul/verde muy suave para recuadros
+textColor = "#1B1B1B"               # Gris casi negro (mejor que negro puro, menos agresivo)
